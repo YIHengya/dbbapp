@@ -6,6 +6,8 @@ import 'DataManager.dart';
 import 'EventBus.dart';
 import 'EventData.dart';
 import 'HttpService.dart';
+import 'PlayBackGroundAudio.dart';
+
 
 class WebPage extends StatefulWidget {
   final String url;
@@ -15,8 +17,13 @@ class WebPage extends StatefulWidget {
 }
 
 class _WebPageState extends State<WebPage> {
+  PlayBackGroundAudio playBackGroundAudio = PlayBackGroundAudio();
+
+
   @override
   Widget build(BuildContext context) {
+    playBackGroundAudio.initAudioPlayerListener();
+
     return InAppWebView(
       key: GlobalKey(),
       initialUrlRequest: URLRequest(url: Uri.parse(widget.url)),
@@ -26,6 +33,7 @@ class _WebPageState extends State<WebPage> {
         registerClickEvent(controller);
         registerGetToken(controller);
       },
+   
     );
   }
 
@@ -36,7 +44,10 @@ class _WebPageState extends State<WebPage> {
           useShouldOverrideUrlLoading: true,
           useShouldInterceptAjaxRequest: true, useOnLoadResource: true,
           allowFileAccessFromFileURLs: true,
-          mediaPlaybackRequiresUserGesture: false
+          mediaPlaybackRequiresUserGesture: false,
+          supportZoom: false, // 禁止缩放
+          // disableVerticalScroll: true,
+          disableHorizontalScroll: true,
       ),
       android: AndroidInAppWebViewOptions(useHybridComposition: true, useShouldInterceptRequest: true),
       ios: IOSInAppWebViewOptions(allowsInlineMediaPlayback: true),
@@ -46,20 +57,29 @@ class _WebPageState extends State<WebPage> {
 
   // click事件
   void registerClickEvent(controller) {
+
     controller.addJavaScriptHandler(
         handlerName: 'click_event',
         callback: (args) async {
           debugPrint('clickEvent: ${args}');
           if (args[0] == 'start') {
-            // 检查是否需要吊起摄像头
-            if (DataManager.instance.cameraOpened == false) {
-              await availableCameras().then((value) {
-                Navigator.push(context,MaterialPageRoute(builder: (_) => CameraPage(cameras: value)));
-                DataManager.instance.cameraOpened == true;
-              });
-            }
-            // 发起语音请求
-            HttpService.instance.getNextAudio();
+            // // 检查是否需要吊起摄像头
+            // if (DataManager.instance.cameraOpened == false) {
+            //   await availableCameras().then((value) {
+            //     Navigator.push(context,MaterialPageRoute(builder: (_) => CameraPage(cameras: value)));
+            //     DataManager.instance.cameraOpened == true;
+            //   });
+            // }
+            // // 发起语音请求
+            // HttpService.instance.getNextAudio();
+
+            playBackGroundAudio.getNextAudio();
+
+          }
+          else if (args[0] == 'pause') {
+            playBackGroundAudio.stopAudio();
+          } else if (args[0] == 'end') {
+            playBackGroundAudio.endAudio();
           }
           return {};
         });

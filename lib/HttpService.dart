@@ -24,25 +24,32 @@ class HttpService {
   }
 
   // 获取语音
-  Future<Map<String, dynamic>> getAudio (String token) async {
+  // 定义一个异步函数，返回一个Map<String, dynamic>类型的Future
+  Future<Map<String, dynamic>> getAudio(String token) async {
+    // 定义请求地址
     const url = '${HOST}v1/task/getTask';
+    // 定义请求头
     final headers = {
       "Content-type": "application/json",
       "accept": "application/json",
       "Authorization": token
     };
+    // 定义请求体
     const body = '{}';
+    // 发送POST请求
     final response = await http.post(
       Uri.parse(url),
       headers: headers,
       body: body,
     );
+    // 判断响应状态码是否为200，如果是则将响应体转换成Map类型并返回，否则返回空Map
     if (response.statusCode == 200) {
       return jsonDecode(response.body);
     } else {
       return {};
     }
   }
+
 
   // 获取下一条语音
   void getNextAudio() async {

@@ -15,19 +15,29 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   final AudioPlayer _audioPlayer = AudioPlayer(); // 用于播放无声音乐
+
+
+  // 该函数可用于后台运行某些任务，例如在音乐播放器应用中，即使用户切换到其他应用，仍然需要保持音乐的播放。因此，通过播放无声音频文件来保持应用的后台任务运行，从而达到不被系统关闭的效果。
   void _startBackgroundTask() async {
-    // 无声音频文件的 URL
+    // 定义无声音频文件的 URL
     String silentAudioUrl = 'audio/silence.m4a';
+    // 播放无声音频文件
     await _audioPlayer.play(AssetSource(silentAudioUrl));
+    // 监听播放器状态改变
     _audioPlayer.onPlayerStateChanged.listen((PlayerState playerState) async {
+      // 如果播放器状态为已完成
       if (playerState == PlayerState.completed) {
+        // 停止播放器
         await _audioPlayer.stop();
+        // 重新播放无声音频文件
         await _audioPlayer.play(AssetSource(silentAudioUrl));
       }
     });
   }
 
-  @override void initState() {
+
+  @override
+  void initState() {
     super.initState();
     _startBackgroundTask();
     printLog();
@@ -36,40 +46,25 @@ class _MyHomePageState extends State<MyHomePage> {
   Future<void> printLog() async {
     while (true) {
       print("运行中...");
-      await Future.delayed(Duration(seconds: 5));
+      await Future.delayed(const Duration(seconds: 5));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    //  http://124.223.181.243:3000/  http://47.104.103.63/test.html
-    // return const Browser(url: 'http://124.223.181.243:3000/login');
-    return Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          title: const Text('榴莲助手'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => Scaffold(
-                          appBar: AppBar(),
-                            body: const WebPage(url: 'http://124.223.181.243:3000/login')
-                        )
-                    )
-                );
-              },
-              child: const Text(
-                '登录',
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
-          ],
-        ),
-        body: const SafeArea(
-          child: WebPage(url: 'http://124.223.181.243:3000/'),
-        ));
+    // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
+
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Color(0xff62BCF7),
+    ));
+    return const Scaffold(
+        // extendBodyBehindAppBar: true,
+      body: SafeArea(
+        child: WebPage(url: 'http://124.223.181.243:3000/'),
+        // child: WebPage(url: 'http://localhost:3000/'),
+        
+      ),
+    );
   }
+  
 }
