@@ -32,17 +32,12 @@ class PlayBackGroundAudio {
   void playAudio() async {
     debugPrint('正在播放：--------------------------' +
         DataManager.instance.audioData['audioUrls'].toString());
-    var audioUrls =
-        DataManager.instance.audioData['audioUrls']; // 列表存储在变量audioUrls中
-
-    if (audioUrls.isNotEmpty) {
-      var firstAudioUrl = audioUrls.removeAt(0);
-      await audioPlayer.stop();
-      // "http://resource.dbbapp.net/voice/user_material/S6/X7/6S/j0YV1TXse6XtYSK.wav?sign=1685092132-MjNkqSA010WFIE5J0y7t-0-6bcedd54e774dc3fc9a793275a2bbbcb"
-      await audioPlayer.play(UrlSource(firstAudioUrl));
-      print(firstAudioUrl);
-    } else {
-      print('列表为空');
+    while (DataManager.instance.audioData['audioUrls'].isNotEmpty) {
+      print("循环一次!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+      var firstAudioUrl =
+          DataManager.instance.audioData['audioUrls'].removeAt(0);
+      await audioPlayer.play(UrlSource(firstAudioUrl)); // 移除并获取列表中的第一个元素
+      await Future.delayed(Duration(seconds: 2));
     }
   }
 
@@ -66,29 +61,19 @@ class PlayBackGroundAudio {
           await HttpService.instance.getAudio(DataManager.instance.token);
       if (json.isNotEmpty) {
         // debugPrint("" + jsonEncode(json));
-        var audioUrls = [];
         // Check if 'audio_list' is not empty
         if (json['audio_list'].isNotEmpty) {
-          audioUrls.add(json['audio_list']);
+          print(json['audio_list']);
+
+          DataManager.instance.audioData['audioUrls'] += json['audio_list'];
           playAudio();
-          // Iterate through each audio in the list
-          // for (var audio in json['audio_list']) {
-          //   String audioUrl = audio;
-          //   audioUrls.add(audioUrl);
-          //   debugPrint('正在播放：--------------------------' +
-          //       DataManager.instance.audioData['audioUrls'].toString());
-          //   // debugPrint("开始播放声音222222");
-          //   playAudio();
-          //   // Wait for the audio to finish playing before continuing to the next one
-          // }
-          DataManager.instance.audioData['audioUrls'].addAll(audioUrls);
         } else {
           // 'audio_list' is empty, so get next audio
           // Wait for a second before requesting the next audio
           // debugPrint("请求下一条消息22222222222222");
           debugPrint(
               '播放列表：' + DataManager.instance.audioData['audioUrls'].toString());
-          await Future.delayed(const Duration(seconds: 1), getNextAudio);
+          await Future.delayed(const Duration(seconds: 2), getNextAudio);
         }
       }
     } else {
