@@ -8,7 +8,6 @@ import 'EventData.dart';
 import 'HttpService.dart';
 import 'PlayBackGroundAudio.dart';
 
-
 class WebPage extends StatefulWidget {
   final String url;
   const WebPage({super.key, required this.url});
@@ -18,7 +17,6 @@ class WebPage extends StatefulWidget {
 
 class _WebPageState extends State<WebPage> {
   PlayBackGroundAudio playBackGroundAudio = PlayBackGroundAudio();
-
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +31,6 @@ class _WebPageState extends State<WebPage> {
         registerClickEvent(controller);
         registerGetToken(controller);
       },
-   
     );
   }
 
@@ -41,27 +38,35 @@ class _WebPageState extends State<WebPage> {
   webViewOptions() {
     InAppWebViewGroupOptions options = InAppWebViewGroupOptions(
       crossPlatform: InAppWebViewOptions(
-          useShouldOverrideUrlLoading: true,
-          useShouldInterceptAjaxRequest: true, useOnLoadResource: true,
-          allowFileAccessFromFileURLs: true,
-          mediaPlaybackRequiresUserGesture: false,
-          supportZoom: false, // 禁止缩放
-          // disableVerticalScroll: true,
-          disableHorizontalScroll: true,
+        useShouldOverrideUrlLoading: true,
+        useShouldInterceptAjaxRequest: true, useOnLoadResource: true,
+        allowFileAccessFromFileURLs: true,
+        mediaPlaybackRequiresUserGesture: false,
+        supportZoom: false, // 禁止缩放
+        // disableVerticalScroll: true,
+        disableHorizontalScroll: true,
       ),
-      android: AndroidInAppWebViewOptions(useHybridComposition: true, useShouldInterceptRequest: true),
+      android: AndroidInAppWebViewOptions(
+          useHybridComposition: true, useShouldInterceptRequest: true),
       ios: IOSInAppWebViewOptions(allowsInlineMediaPlayback: true),
     );
     return options;
   }
 
-  // click事件
-  void registerClickEvent(controller) {
-
+  void daigua(controller) {
     controller.addJavaScriptHandler(
         handlerName: 'click_event',
         callback: (args) async {
-          debugPrint('clickEvent: ${args}');
+          print("hello,daigualaile");
+        });
+  }
+
+  // click事件
+  void registerClickEvent(controller) {
+    controller.addJavaScriptHandler(
+        handlerName: 'click_event',
+        callback: (args) async {
+          debugPrint('clickEvent点击事件传递过来了: ${args}');
           if (args[0] == 'start') {
             // // 检查是否需要吊起摄像头
             // if (DataManager.instance.cameraOpened == false) {
@@ -74,9 +79,7 @@ class _WebPageState extends State<WebPage> {
             // HttpService.instance.getNextAudio();
 
             playBackGroundAudio.getNextAudio();
-
-          }
-          else if (args[0] == 'pause') {
+          } else if (args[0] == 'pause') {
             playBackGroundAudio.stopAudio();
           } else if (args[0] == 'end') {
             playBackGroundAudio.endAudio();
@@ -88,15 +91,18 @@ class _WebPageState extends State<WebPage> {
   // 获取Token
   void registerGetToken(controller) {
     controller.addJavaScriptHandler(
-        handlerName: 'set_Config',
-        callback: (args) async {
-          debugPrint('set_Config: ${args}');
-          if (args != null) {
-            DataManager.instance.token = args[0]['token'];
-            print(DataManager.instance.token);
-          }
-          return {};
-        });
+      handlerName: 'set_Config',
+      callback: (args) async {
+        debugPrint('set_Configtoken: $args');
+        if (args != null && args.length > 0) {
+          DataManager.instance.token = args[0]['token'];
+          print(DataManager.instance.token);
+        } else {
+          print('未获取到token');
+        }
+        return {};
+      },
+    );
   }
 
   // 注册广告图片回调
@@ -107,10 +113,9 @@ class _WebPageState extends State<WebPage> {
           debugPrint('${args.runtimeType}');
           if (args != null) {
             DataManager.instance.pics = args[0]['adUrls'];
-            eventBus.fire(EventData(type:EventType.SETPIC));
+            eventBus.fire(EventData(type: EventType.SETPIC));
           }
           return 'registerAdPic';
         });
   }
-
 }

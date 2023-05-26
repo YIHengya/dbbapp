@@ -16,7 +16,6 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final AudioPlayer _audioPlayer = AudioPlayer(); // 用于播放无声音乐
 
-
   // 该函数可用于后台运行某些任务，例如在音乐播放器应用中，即使用户切换到其他应用，仍然需要保持音乐的播放。因此，通过播放无声音频文件来保持应用的后台任务运行，从而达到不被系统关闭的效果。
   void _startBackgroundTask() async {
     // 定义无声音频文件的 URL
@@ -34,7 +33,6 @@ class _MyHomePageState extends State<MyHomePage> {
       }
     });
   }
-
 
   @override
   void initState() {
@@ -58,13 +56,11 @@ class _MyHomePageState extends State<MyHomePage> {
       statusBarColor: Color(0xff62BCF7),
     ));
     return const Scaffold(
-        // extendBodyBehindAppBar: true,
+      // extendBodyBehindAppBar: true,
       body: SafeArea(
         child: WebPage(url: 'http://124.223.181.243:3000/'),
-        // child: WebPage(url: 'http://localhost:3000/'),
-        
+        // child: WebPage(url: 'http://192.168.7.114:3000/'),
       ),
     );
   }
-  
 }

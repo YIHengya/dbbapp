@@ -3,9 +3,8 @@ class DataManager {
   DataManager._internal();
   static DataManager get instance => _instance;
 
-  dynamic audioData = {};
+  dynamic audioData = {'audioUrls': []};
   dynamic pics = [];
   bool cameraOpened = false;
   String token = '';
-
 }
