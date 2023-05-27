@@ -30,15 +30,23 @@ class PlayBackGroundAudio {
 
   // 下划线_表示私有变量或私有方法
   void playAudio() async {
-    debugPrint('正在播放：--------------------------' +
-        DataManager.instance.audioData['audioUrls'].toString());
-    while (DataManager.instance.audioData['audioUrls'].isNotEmpty) {
-      print("循环一次!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-      var firstAudioUrl =
-          DataManager.instance.audioData['audioUrls'].removeAt(0);
-      await audioPlayer.play(UrlSource(firstAudioUrl)); // 移除并获取列表中的第一个元素
-      await Future.delayed(Duration(seconds: 2));
+    // debugPrint('正在播放：--------------------------' +
+    //     DataManager.instance.audioData['audioUrls'].toString());
+    Future<void> playAudioUrls(List<String> audioUrls) async {
+      if (audioUrls.isNotEmpty) {
+        print("循环一次!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        String firstAudioUrl = audioUrls.removeAt(0);
+        await audioPlayer.play(UrlSource(firstAudioUrl));
+        // await Future.delayed(Duration(seconds: 2));
+        await playAudioUrls(audioUrls); // 递归调用函数
+      }
     }
+
+// 调用示例
+    playAudioUrls(DataManager.instance.audioData['audioUrls']).then((_) {
+      // 递归完成后执行的代码
+      print("递归完成！");
+    });
   }
 
   void stopAudio() async {

@@ -36,7 +36,7 @@ class CameraPageState extends State<CameraPage> {
     initVideoPlayer();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: []);
     _myEventSubscription = eventBus.on<EventData>((event) {
-      if(event.type == EventType.SETPIC) {
+      if (event.type == EventType.SETPIC) {
         setState(() {
           _pics = DataManager.instance.pics;
         });
@@ -64,27 +64,30 @@ class CameraPageState extends State<CameraPage> {
       child: Scaffold(
           body: Center(
               child: Stack(children: [
-                buildCameraPreview(_cameraController),
-                Positioned(
-                  left: 20, right: 20, bottom: 20,
-                  child: AudioTextWidget(
-                    text: subTitle,
-                    audioUrl: audioUrl,
-                  ),
-                ),
-                if (imageUrls().isNotEmpty) DraggableImages(imageUrls: imageUrls()),
-                if (videoPlayerUrl() != null)
-                  Positioned(
-                    top: 400,
-                      child: _isVideoVisible ? VideoWidget(url: videoPlayerUrl()!, onRemove: () {
+        buildCameraPreview(_cameraController),
+        Positioned(
+          left: 20,
+          right: 20,
+          bottom: 20,
+          child: AudioTextWidget(
+            text: subTitle,
+            audioUrl: audioUrl,
+          ),
+        ),
+        if (imageUrls().isNotEmpty) DraggableImages(imageUrls: imageUrls()),
+        if (videoPlayerUrl() != null)
+          Positioned(
+              top: 400,
+              child: _isVideoVisible
+                  ? VideoWidget(
+                      url: videoPlayerUrl()!,
+                      onRemove: () {
                         setState(() {
                           _isVideoVisible = false;
                         });
-                      }) : Container()
-                  )
-              ])
-          )
-      ),
+                      })
+                  : Container())
+      ]))),
     );
   }
 
@@ -115,16 +118,16 @@ class CameraPageState extends State<CameraPage> {
     }
   }
 
-
   String? videoPlayerUrl() {
     String? url = _audioData['attachment']?['welcomeVideo'];
     return url;
   }
 
-  // 屏幕上需要显示的图片 images : set_pic + welcomeGif 
+  // 屏幕上需要显示的图片 images : set_pic + welcomeGif
   List<String> imageUrls() {
     String? gif = _audioData['attachment']?['welcomeGif'];
-    List<String> a = _pics.map<String>((dynamic item) => item.toString()).toList();
+    List<String> a =
+        _pics.map<String>((dynamic item) => item.toString()).toList();
     List<String> combinedList = [];
     if (gif != null) {
       combinedList.add(gif);
@@ -175,9 +178,7 @@ class CameraPageState extends State<CameraPage> {
           if (_videoController != null)
             Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                Expanded(child: VideoPlayer(_videoController!))
-              ],
+              children: [Expanded(child: VideoPlayer(_videoController!))],
             ),
         ],
       ),
@@ -191,6 +192,7 @@ class CameraPageState extends State<CameraPage> {
     _cameraController.dispose();
     _myEventSubscription.cancel();
     super.dispose();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.top]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
+        overlays: [SystemUiOverlay.top]);
   }
 }

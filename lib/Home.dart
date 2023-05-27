@@ -3,6 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'Browser.dart';
+import 'CameraPage.dart';
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({Key? key, required this.title}) : super(key: key);
@@ -58,8 +59,8 @@ class _MyHomePageState extends State<MyHomePage> {
     return const Scaffold(
       // extendBodyBehindAppBar: true,
       body: SafeArea(
-        child: WebPage(url: 'http://124.223.181.243:3000/'),
-        // child: WebPage(url: 'http://192.168.7.114:3000/'),
+        // child: WebPage(url: 'http://124.223.181.243:3000/'),
+        child: WebPage(url: 'http://192.168.7.112:3000/'),
       ),
     );
   }
