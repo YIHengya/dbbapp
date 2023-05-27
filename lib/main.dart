@@ -96,6 +96,8 @@
 //     );
 //   }
 // }
+import 'game_mode.dart';
+
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:video_player/video_player.dart';
@@ -118,67 +120,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Camera & Video App',
-      home: MyHomePage(camera: camera),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  final CameraDescription camera;
-
-  const MyHomePage({Key? key, required this.camera}) : super(key: key);
-
-  @override
-  _MyHomePageState createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  late final TransformationController _transformationController;
-
-  @override
-  void initState() {
-    super.initState();
-    _transformationController = TransformationController();
-  }
-
-  @override
-  void dispose() {
-    _transformationController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          CameraPage(cameras: [widget.camera]),
-          Positioned(
-            top: 0,
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: InteractiveViewer(
-              transformationController: _transformationController,
-              boundaryMargin: EdgeInsets.all(100000.0),
-              minScale: 0.1,
-              maxScale: 1.6,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height,
-                  maxWidth: MediaQuery.of(context).size.width,
-                ),
-                child: VideoWidget(
-                  url: 'https://cdn.guiji.ai/ows/media/xiaoboxiu1.b7f1a3ed.mp4',
-                  onRemove: () {
-                    print('视频播放结束或出错');
-                  },
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      home: GameMode(camera: camera),
     );
   }
 }
