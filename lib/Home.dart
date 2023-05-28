@@ -59,9 +59,9 @@ class _MyHomePageState extends State<MyHomePage> {
     return const Scaffold(
       // extendBodyBehindAppBar: true,
       body: SafeArea(
-        // child: WebPage(url: 'http://124.223.181.243:3000/'),
+        child: WebPage(url: 'http://124.223.181.243:3000/'),
         // child: WebPage(url: 'http://192.168.7.112:3000/'),
-        child: CameraPage(cameras: []),
+        // child: CameraPage(cameras: []),
       ),
     );
   }
