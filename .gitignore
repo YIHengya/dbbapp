@@ -48,3 +48,4 @@ app.*.map.json
 
 # Ignore Flutter build directory
 build/
+*.dart_tool.zip
